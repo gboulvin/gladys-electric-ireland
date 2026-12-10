@@ -3,177 +3,452 @@
   "type": "device",
   "name": "Electric Ireland",
   "description": {
-    "en": "Smart TOU (nuit/boost) + consommation",
-    "fr": "Intégration Electric Ireland pour Gladys Assistant.",
-    "de": "Electric Ireland-Integration für Gladys Assistant.",
-    "es": "Integración de Electric Ireland para Gladys Assistant."
+    "en": "Electric Ireland: Smart TOU night/boost bands and daily consumption.",
+    "fr": "Electric Ireland : tranches Smart TOU nuit/boost et consommation.",
+    "de": "Electric Ireland: Smart-TOU-Tarife Nacht/Boost und Tagesverbrauch.",
+    "es": "Electric Ireland: tarifas Smart TOU noche/boost y consumo diario."
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-electric-ireland:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-electric-ireland/main/cover.png",
   "categories": ["energy"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Sign in with your Electric Ireland online account. Consumption is read from the customer portal, once published (usually the next day). The Smart TOU bands are computed locally from the hours below.",
+        "fr": "Connectez-vous avec votre compte en ligne Electric Ireland. La consommation est lue sur le portail client, une fois publiée (en général le lendemain). Les tranches Smart TOU sont calculées localement d'après les heures ci-dessous.",
+        "de": "Melden Sie sich mit Ihrem Electric-Ireland-Onlinekonto an. Der Verbrauch wird im Kundenportal gelesen, sobald er veröffentlicht ist (meist am Folgetag). Die Smart-TOU-Tarife werden lokal aus den Zeiten unten berechnet.",
+        "es": "Inicie sesión con su cuenta en línea de Electric Ireland. El consumo se lee del portal del cliente una vez publicado (normalmente al día siguiente). Las tarifas Smart TOU se calculan localmente con las horas de abajo."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.electricireland.ie",
+          "label": {
+            "en": "Electric Ireland",
+            "fr": "Electric Ireland",
+            "de": "Electric Ireland",
+            "es": "Electric Ireland"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
+      "key": "email",
+      "type": "string",
       "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "label": {
+        "en": "E-mail",
+        "fr": "E-mail",
+        "de": "E-Mail",
+        "es": "Correo electrónico"
+      },
+      "description": {
+        "en": "E-mail of your Electric Ireland online account.",
+        "fr": "E-mail de votre compte en ligne Electric Ireland.",
+        "de": "E-Mail Ihres Electric-Ireland-Onlinekontos.",
+        "es": "Correo de su cuenta en línea de Electric Ireland."
+      },
+      "placeholder": {
+        "en": "you@example.com",
+        "fr": "vous@exemple.com",
+        "de": "sie@beispiel.com",
+        "es": "usted@ejemplo.com"
+      }
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
+      "key": "password",
+      "type": "secret",
       "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
+      },
+      "description": {
+        "en": "Password of your online account (stored by Gladys, never logged).",
+        "fr": "Mot de passe de votre compte en ligne (stocké par Gladys, jamais journalisé).",
+        "de": "Passwort Ihres Onlinekontos (von Gladys gespeichert, nie protokolliert).",
+        "es": "Contraseña de su cuenta en línea (guardada por Gladys, nunca registrada)."
+      }
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "key": "account_number",
+      "type": "string",
+      "required": true,
+      "label": {
+        "en": "Account number",
+        "fr": "Numéro de compte",
+        "de": "Kontonummer",
+        "es": "Número de cuenta"
+      },
+      "description": {
+        "en": "The account number printed on your bill.",
+        "fr": "Le numéro de compte imprimé sur votre facture.",
+        "de": "Die auf Ihrer Rechnung aufgedruckte Kontonummer.",
+        "es": "El número de cuenta impreso en su factura."
+      },
+      "placeholder": {
+        "en": "e.g. 123456789",
+        "fr": "ex. 123456789",
+        "de": "z. B. 123456789",
+        "es": "p. ej. 123456789"
+      }
+    },
+    {
+      "key": "tariff",
+      "type": "section",
+      "label": {
+        "en": "Smart TOU hours",
+        "fr": "Heures Smart TOU",
+        "de": "Smart-TOU-Zeiten",
+        "es": "Horas Smart TOU"
+      },
+      "description": {
+        "en": "Hours of the day in Irish time (0-23). The boost wins over the night; the rest of the day is the day rate.",
+        "fr": "Heures de la journée, heure irlandaise (0-23). Le boost l'emporte sur la nuit ; le reste de la journée est le tarif jour.",
+        "de": "Stunden des Tages in irischer Zeit (0-23). Der Boost hat Vorrang vor der Nacht; der Rest des Tages ist der Tagtarif.",
+        "es": "Horas del día en hora irlandesa (0-23). El boost prevalece sobre la noche; el resto del día es la tarifa diurna."
+      }
+    },
+    {
+      "key": "night_start",
+      "type": "number",
+      "label": {
+        "en": "Night starts (h)",
+        "fr": "Début de la nuit (h)",
+        "de": "Nachtbeginn (Std.)",
+        "es": "Inicio de la noche (h)"
+      },
+      "description": {
+        "en": "Hour the night rate starts.",
+        "fr": "Heure de début du tarif nuit.",
+        "de": "Stunde, ab der der Nachttarif gilt.",
+        "es": "Hora de inicio de la tarifa nocturna."
+      },
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": 23,
+      "min": 0,
+      "max": 23
+    },
+    {
+      "key": "night_end",
+      "type": "number",
+      "label": {
+        "en": "Night ends (h)",
+        "fr": "Fin de la nuit (h)",
+        "de": "Nachtende (Std.)",
+        "es": "Fin de la noche (h)"
+      },
+      "description": {
+        "en": "Hour the night rate ends.",
+        "fr": "Heure de fin du tarif nuit.",
+        "de": "Stunde, ab der der Nachttarif endet.",
+        "es": "Hora de fin de la tarifa nocturna."
+      },
+      "required": false,
+      "default": 8,
+      "min": 0,
+      "max": 23
+    },
+    {
+      "key": "boost_start",
+      "type": "number",
+      "label": {
+        "en": "Boost starts (h)",
+        "fr": "Début du boost (h)",
+        "de": "Boost-Beginn (Std.)",
+        "es": "Inicio del boost (h)"
+      },
+      "description": {
+        "en": "Hour the boost window starts.",
+        "fr": "Heure de début du boost.",
+        "de": "Stunde, ab der das Boost-Fenster beginnt.",
+        "es": "Hora de inicio de la ventana boost."
+      },
+      "required": false,
+      "default": 2,
+      "min": 0,
+      "max": 23
+    },
+    {
+      "key": "boost_end",
+      "type": "number",
+      "label": {
+        "en": "Boost ends (h)",
+        "fr": "Fin du boost (h)",
+        "de": "Boost-Ende (Std.)",
+        "es": "Fin del boost (h)"
+      },
+      "description": {
+        "en": "Hour the boost window ends.",
+        "fr": "Heure de fin du boost.",
+        "de": "Stunde, ab der das Boost-Fenster endet.",
+        "es": "Hora de fin de la ventana boost."
+      },
+      "required": false,
+      "default": 4,
+      "min": 0,
+      "max": 23
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
-      "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
-      },
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": 3600,
+      "min": 900,
+      "max": 86400,
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
+      "description": {
+        "en": "How often the account is read, in seconds (15 minutes minimum).",
+        "fr": "Fréquence de lecture du compte, en secondes (15 minutes minimum).",
+        "de": "Wie oft das Konto gelesen wird, in Sekunden (mindestens 15 Minuten).",
+        "es": "Frecuencia de lectura de la cuenta, en segundos (mínimo 15 minutos)."
+      }
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "tariff_band_changed",
+      "label": {
+        "en": "Tariff band changed",
+        "fr": "Changement de tranche tarifaire",
+        "de": "Tarifwechsel",
+        "es": "Cambio de tarifa"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The Smart TOU band changes (night, boost or day).",
+        "fr": "La tranche Smart TOU change (nuit, boost ou jour).",
+        "de": "Der Smart-TOU-Tarif wechselt (Nacht, Boost oder Tag).",
+        "es": "La tarifa Smart TOU cambia (noche, boost o día)."
       },
       "fields": [
         {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
+          "key": "band",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "New band",
+            "fr": "Nouvelle tranche",
+            "de": "Neuer Tarif",
+            "es": "Nueva tarifa"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "night",
+              "label": {
+                "en": "Night",
+                "fr": "Nuit",
+                "de": "Nacht",
+                "es": "Noche"
+              }
+            },
+            {
+              "value": "boost",
+              "label": {
+                "en": "Boost",
+                "fr": "Boost",
+                "de": "Boost",
+                "es": "Boost"
+              }
+            },
+            {
+              "value": "day",
+              "label": {
+                "en": "Day",
+                "fr": "Jour",
+                "de": "Tag",
+                "es": "Día"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "band",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "New band",
+            "fr": "Nouvelle tranche",
+            "de": "Neuer Tarif",
+            "es": "Nueva tarifa"
+          }
+        },
+        {
+          "key": "previous_band",
+          "type": "string",
+          "label": {
+            "en": "Previous band",
+            "fr": "Tranche précédente",
+            "de": "Vorheriger Tarif",
+            "es": "Tarifa anterior"
+          }
+        }
+      ]
+    },
+    {
+      "key": "consumption_updated",
+      "label": {
+        "en": "New consumption data",
+        "fr": "Nouvelle consommation",
+        "de": "Neue Verbrauchsdaten",
+        "es": "Nuevo consumo"
+      },
+      "description": {
+        "en": "Electric Ireland published a new day of consumption.",
+        "fr": "Electric Ireland a publié un nouveau jour de consommation.",
+        "de": "Electric Ireland hat einen neuen Verbrauchstag veröffentlicht.",
+        "es": "Electric Ireland publicó un nuevo día de consumo."
+      },
+      "variables": [
+        {
+          "key": "date",
+          "type": "string",
+          "label": {
+            "en": "Date",
+            "fr": "Date",
+            "de": "Datum",
+            "es": "Fecha"
+          }
+        },
+        {
+          "key": "total_kwh",
+          "type": "number",
+          "label": {
+            "en": "Total (kWh)",
+            "fr": "Total (kWh)",
+            "de": "Gesamt (kWh)",
+            "es": "Total (kWh)"
+          }
+        },
+        {
+          "key": "night_kwh",
+          "type": "number",
+          "label": {
+            "en": "Night (kWh)",
+            "fr": "Nuit (kWh)",
+            "de": "Nacht (kWh)",
+            "es": "Noche (kWh)"
+          }
+        },
+        {
+          "key": "boost_kwh",
+          "type": "number",
+          "label": {
+            "en": "Boost (kWh)",
+            "fr": "Boost (kWh)",
+            "de": "Boost (kWh)",
+            "es": "Boost (kWh)"
+          }
+        },
+        {
+          "key": "day_kwh",
+          "type": "number",
+          "label": {
+            "en": "Day (kWh)",
+            "fr": "Jour (kWh)",
+            "de": "Tag (kWh)",
+            "es": "Día (kWh)"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_consumption",
+      "label": {
+        "en": "Refresh consumption",
+        "fr": "Rafraîchir la consommation",
+        "de": "Verbrauch aktualisieren",
+        "es": "Actualizar el consumo"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Read the Electric Ireland account now.",
+        "fr": "Lit le compte Electric Ireland maintenant.",
+        "de": "Liest das Electric-Ireland-Konto jetzt.",
+        "es": "Lee ahora la cuenta de Electric Ireland."
+      },
+      "timeout_seconds": 30,
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "total_kwh",
+          "type": "number",
+          "label": {
+            "en": "Last day (kWh)",
+            "fr": "Dernier jour (kWh)",
+            "de": "Letzter Tag (kWh)",
+            "es": "Último día (kWh)"
+          }
+        },
+        {
+          "key": "night_kwh",
+          "type": "number",
+          "label": {
+            "en": "Night (kWh)",
+            "fr": "Nuit (kWh)",
+            "de": "Nacht (kWh)",
+            "es": "Noche (kWh)"
+          }
+        },
+        {
+          "key": "band",
+          "type": "string",
+          "label": {
+            "en": "Current band",
+            "fr": "Tranche actuelle",
+            "de": "Aktueller Tarif",
+            "es": "Tarifa actual"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "electric_status",
+      "label": {
+        "en": "Electric Ireland",
+        "fr": "Electric Ireland",
+        "de": "Electric Ireland",
+        "es": "Electric Ireland"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Current tariff band, next change and last day consumption.",
+        "fr": "Tranche actuelle, prochain changement et consommation du dernier jour.",
+        "de": "Aktueller Tarif, nächster Wechsel und Verbrauch des letzten Tages.",
+        "es": "Tarifa actual, próximo cambio y consumo del último día."
+      },
+      "icon": "zap",
+      "action_timeout_seconds": 30
     }
-  ]
+  ],
+  "countries": ["IE"]
 }

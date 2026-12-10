@@ -13,5 +13,17 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Electric Ireland integration, created from the Gladys JavaScript template.
+- Electric Ireland account device: last complete day's consumption (daily history) and kWh per Smart TOU band (night, boost, day), read from the customer portal (cloud, Ireland).
+- Smart TOU bands computed locally, with configurable hours in Irish time.
+- Scene triggers `tariff_band_changed` and `consumption_updated`, scene action `refresh_consumption`, dashboard widget `electric_status`, and a "Test the connection" button.
+- Manifest texts and documentation in English, French, German and Spanish; new cover.
+
+### Changed
+
+- The SDK `@gladysassistant/integration-sdk` is on its latest version (0.16.1): no upgrade needed.
+
+### Removed
+
+- The template's demo devices (weather station, plug, light, switch, motion sensor, camera), the Open-Meteo driver and their manifest entries, tests and documentation.
 
 [Unreleased]: https://github.com/gboulvin/gladys-electric-ireland/commits/main
