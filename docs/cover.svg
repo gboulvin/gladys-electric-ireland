@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b3d2e"/>
+      <stop offset="1" stop-color="#16774f"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <circle cx="400" cy="190" r="110" fill="#ffffff" fill-opacity="0.1"/>
+  <polygon points="425,95 340,215 395,215 375,285 465,160 408,160" fill="#ffd23f"/>
+  <g transform="translate(130 330)">
+    <rect x="0" y="40" width="60" height="30" rx="6" fill="#7fd1ff"/>
+    <rect x="80" y="20" width="60" height="50" rx="6" fill="#b7f171"/>
+    <rect x="160" y="0" width="60" height="70" rx="6" fill="#ffd23f"/>
+    <rect x="240" y="30" width="60" height="40" rx="6" fill="#7fd1ff"/>
+    <rect x="320" y="10" width="60" height="60" rx="6" fill="#ffd23f"/>
+    <rect x="400" y="45" width="60" height="25" rx="6" fill="#7fd1ff"/>
+    <rect x="480" y="25" width="60" height="45" rx="6" fill="#b7f171"/>
+  </g>
+  <text x="400" y="460" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="64" font-weight="700" fill="#ffffff">Electric Ireland</text>
+  <text x="400" y="500" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" fill="#b7f171">Smart TOU · night / boost · kWh</text>
+</svg>
