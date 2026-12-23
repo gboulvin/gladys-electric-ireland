@@ -63,6 +63,8 @@ test('login posts the credentials with the CSRF token and the session cookie, th
   const intervals = await client.fetchIntervals('2026-01-15');
   assert.equal(intervals[0].kwh, 3);
   assert.match(calls[2].url, /account=42&date=2026-01-15/);
+  // A silent portal must not block the integration: every request has a deadline.
+  for (const { init } of calls) assert.ok(init.signal instanceof AbortSignal);
 });
 
 test('a refused sign-in throws without leaking the password', async () => {
