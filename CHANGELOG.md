@@ -10,6 +10,11 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+### Fixed
+
+- An Electric Ireland server that never answers no longer blocks the integration
+  for up to five minutes: every request now gives up after 15 seconds.
+
 ## [1.1.0] - 2026-12-10
 
 ### Added

@@ -19,6 +19,9 @@ export const ENDPOINTS = {
 
 export class ElectricIrelandError extends Error {}
 
+// `fetch` alone waits up to 5 minutes for a silent server.
+const REQUEST_TIMEOUT_MS = 15_000;
+
 const parseCookies = (response) =>
   (response.headers?.getSetCookie?.() ?? []).map((cookie) => cookie.split(';')[0]);
 
@@ -44,6 +47,7 @@ export class ElectricIrelandClient {
       ...init,
       headers: { ...(init.headers ?? {}), ...(cookie ? { cookie } : {}) },
       redirect: 'follow',
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     });
     this.remember(response);
     return response;
