@@ -28,13 +28,15 @@ const BAND_TEXT = {
   },
 };
 
-const hhmm = (date) =>
-  new Intl.DateTimeFormat('en-GB', {
-    timeZone: 'Europe/Dublin',
-    hour: '2-digit',
-    minute: '2-digit',
-    hourCycle: 'h23',
-  }).format(date);
+// Built once: each Intl.DateTimeFormat holds native memory the GC does not
+// see, so creating one per render makes the container grow until it is killed.
+const hhmmFormat = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Europe/Dublin',
+  hour: '2-digit',
+  minute: '2-digit',
+  hourCycle: 'h23',
+});
+const hhmm = (date) => hhmmFormat.format(date);
 
 export const WIDGETS = {
   [ELECTRIC_STATUS_WIDGET]: {
